@@ -1,0 +1,17 @@
+{
+  "ignore": [
+    "dem-captures/*",
+    "client/*",
+    "node_modules/*",
+    ".git",
+    "*.md",
+    "*.log"
+  ],
+  "watch": [
+    "server.js",
+    "server/**/*.js",
+    "middleware/**/*.js"
+  ],
+  "ext": "js,json",
+  "delay": 1000
+}

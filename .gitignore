@@ -1,0 +1,147 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Production build
+client/build/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# IDE
+.vscode/
+.claude/
+.cursor/
+.kiro/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Testing
+coverage/
+
+# Misc
+.cache
+
+# Test/Debug Scripts (keep local only)
+test_*.py
+test_*.js
+*_test.py
+*_test.js
+analyze_*.py
+compare_*.py
+diagnose_*.py
+*.html
+error-log.txt
+error-logs.txt
+
+# Test Results (keep local only)
+*_results.json
+*_test_results.json
+
+# Database backups (keep local only)
+server/database/*.backup-*
+server/database/fleet.db.backup-*
+.env.example
+route53-change.json
+
+# Reports & Documentation (generated)
+Reports/DEPENDENCY_CHANGES.md
+Reports/DEPENDENCY_VERIFICATION.md
+Reports/PACKAGE_JSON_CHANGES_SUMMARY.md
+Reports/SECURITY-CONTROLS-IMPLEMENTATION.md
+Reports/SECURITY-IMPLEMENTATION-SUMMARY.md
+
+#amplify-do-not-edit-begin
+amplify/\#current-cloud-backend
+amplify/.config/local-*
+amplify/logs
+amplify/mock-data
+amplify/mock-api-resources
+amplify/backend/amplify-meta.json
+amplify/backend/.temp
+build/
+dist/
+node_modules/
+aws-exports.js
+awsconfiguration.json
+amplifyconfiguration.json
+amplifyconfiguration.dart
+amplify-build-config.json
+amplify-gradle-config.json
+amplifytools.xcconfig
+.secret-*
+**.sample
+#amplify-do-not-edit-end
+
+# DEM test captures
+dem-captures/
+
+# ML training artifacts (keep inference service only)
+server/ml-service/training/
+*.pth
+
+# Temporary cleanup files
+*CLEANUP*.md
+*PLAN*.md
+GIT_CLEANUP_STRATEGY.md
+
+# Database files - Too large for GitHub (203 MB)
+# Railway downloads from S3 instead
+server/database/fleet.db
+server/database/*.db
+
+# AWS Credentials - NEVER COMMIT
+docs/deployment/AWS_CREDENTIALS_SECURE.txt
+*CREDENTIALS*.txt
+*SECRET*.txt
+docs/deployment/s3-policy.json
+
+# Deployment logs and temp files
+amplify-build-log.txt
+error-logs.txt
+railway.json
+
+# Database exports
+database-export.json
+
+# Phase Report documents
+Phase-Report/
+
+# Documentation folders
+Phase-Report/
+Books/
+
+# Security secrets - NEVER COMMIT
+QUICK_SECURITY_FIX.txt
+*_SECRETS.txt
+*_API_KEYS.txt
+
+# Reports - specific exclusions only
+Reports/*CLEANUP*.md
+Reports/*PLAN*.md
+docs/deployment/RAILWAY_SETUP_CREDENTIALS.md 
+docs/deployment/RAILWAY_SETUP_CREDENTIALS.md 
+docs/deployment/RAILWAY_SETUP_CREDENTIALS.md 

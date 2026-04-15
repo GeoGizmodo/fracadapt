@@ -1,0 +1,122 @@
+{
+  "HMMWV": {
+    "suspension": {
+      "serviceDueHealth": 82,
+      "serviceDueDistance": 9000,
+      "serviceRequiredHealth": 80,
+      "serviceRequiredDistance": 10000,
+      "failureRiskHealth": 70
+    },
+    "brakes": {
+      "serviceDueHealth": 82,
+      "serviceDueDistance": 18000,
+      "serviceRequiredHealth": 80,
+      "serviceRequiredDistance": 20000,
+      "failureRiskHealth": 70
+    },
+    "engine": {
+      "serviceDueHealth": 62,
+      "serviceDueDistance": 10800,
+      "serviceRequiredHealth": 58,
+      "serviceRequiredDistance": 12000,
+      "failureRiskHealth": 37
+    },
+    "transmission": {
+      "serviceDueHealth": 79,
+      "serviceDueDistance": 17370,
+      "serviceRequiredHealth": 77,
+      "serviceRequiredDistance": 19300,
+      "failureRiskHealth": 65
+    }
+  },
+  "MRAP": {
+    "suspension": {
+      "serviceDueHealth": 86,
+      "serviceDueDistance": 7200,
+      "serviceRequiredHealth": 84,
+      "serviceRequiredDistance": 8000,
+      "failureRiskHealth": 76
+    },
+    "brakes": {
+      "serviceDueHealth": 87,
+      "serviceDueDistance": 13500,
+      "serviceRequiredHealth": 85,
+      "serviceRequiredDistance": 15000,
+      "failureRiskHealth": 78
+    },
+    "engine": {
+      "serviceDueHealth": 69,
+      "serviceDueDistance": 9000,
+      "serviceRequiredHealth": 65,
+      "serviceRequiredDistance": 10000,
+      "failureRiskHealth": 48
+    },
+    "transmission": {
+      "serviceDueHealth": 84,
+      "serviceDueDistance": 13500,
+      "serviceRequiredHealth": 82,
+      "serviceRequiredDistance": 15000,
+      "failureRiskHealth": 73
+    }
+  },
+  "JLTV": {
+    "suspension": {
+      "serviceDueHealth": 78,
+      "serviceDueDistance": 10800,
+      "serviceRequiredHealth": 76,
+      "serviceRequiredDistance": 12000,
+      "failureRiskHealth": 64
+    },
+    "brakes": {
+      "serviceDueHealth": 82,
+      "serviceDueDistance": 18000,
+      "serviceRequiredHealth": 80,
+      "serviceRequiredDistance": 20000,
+      "failureRiskHealth": 70
+    },
+    "engine": {
+      "serviceDueHealth": 60,
+      "serviceDueDistance": 13500,
+      "serviceRequiredHealth": 50,
+      "serviceRequiredDistance": 15000,
+      "failureRiskHealth": 30
+    },
+    "transmission": {
+      "serviceDueHealth": 78,
+      "serviceDueDistance": 18000,
+      "serviceRequiredHealth": 76,
+      "serviceRequiredDistance": 20000,
+      "failureRiskHealth": 64
+    }
+  },
+  "M113": {
+    "suspension": {
+      "serviceDueHealth": 86,
+      "serviceDueDistance": 7200,
+      "serviceRequiredHealth": 84,
+      "serviceRequiredDistance": 8000,
+      "failureRiskHealth": 76
+    },
+    "brakes": {
+      "serviceDueHealth": 89,
+      "serviceDueDistance": 10800,
+      "serviceRequiredHealth": 88,
+      "serviceRequiredDistance": 12000,
+      "failureRiskHealth": 82
+    },
+    "engine": {
+      "serviceDueHealth": 60,
+      "serviceDueDistance": 13500,
+      "serviceRequiredHealth": 50,
+      "serviceRequiredDistance": 15000,
+      "failureRiskHealth": 30
+    },
+    "transmission": {
+      "serviceDueHealth": 87,
+      "serviceDueDistance": 10800,
+      "serviceRequiredHealth": 86,
+      "serviceRequiredDistance": 12000,
+      "failureRiskHealth": 78
+    }
+  }
+}

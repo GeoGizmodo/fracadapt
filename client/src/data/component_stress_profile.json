@@ -1,0 +1,394 @@
+{
+  "terrains": [
+    {
+      "terrain_type": {
+        "name": "Desert Plains",
+        "description": "Vast arid flats with sand and gravel"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "200-400",
+        "slope_gradient_deg": "<5",
+        "soil_type": "Sandy-Loam",
+        "surface_roughness_m": "0.05-0.15",
+        "rock_hardness_mpa": "5-15"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "<5",
+        "average_temperature_c": "40-50",
+        "rainfall_mm_per_year": "<100"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 80,
+        "brake_load_factor": 20,
+        "suspension_stress_index": 40,
+        "transmission_strain": 60
+      },
+      "maintenance_priority_score": 75,
+      "maintenance_impact": "High dust load and engine overheating risk"
+    },
+    {
+      "terrain_type": {
+        "name": "Mountainous Terrain",
+        "description": "Rugged steep slopes and rocky ridges"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "1500-5000",
+        "slope_gradient_deg": "20-45",
+        "soil_type": "Rocky/Shale",
+        "surface_roughness_m": "0.6-1.2",
+        "rock_hardness_mpa": "50-120"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "10-30",
+        "average_temperature_c": "-5-20",
+        "rainfall_mm_per_year": "250-600"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 60,
+        "brake_load_factor": 95,
+        "suspension_stress_index": 90,
+        "transmission_strain": 85
+      },
+      "maintenance_priority_score": 92,
+      "maintenance_impact": "Severe stress on brakes and transmission"
+    },
+    {
+      "terrain_type": {
+        "name": "Foothills & Valleys",
+        "description": "Undulating terrain with mixed soils"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "800-1800",
+        "slope_gradient_deg": "5-20",
+        "soil_type": "Clay-Loam",
+        "surface_roughness_m": "0.3-0.5",
+        "rock_hardness_mpa": "20-50"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "20-40",
+        "average_temperature_c": "10-25",
+        "rainfall_mm_per_year": "200-400"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 50,
+        "brake_load_factor": 60,
+        "suspension_stress_index": 65,
+        "transmission_strain": 55
+      },
+      "maintenance_priority_score": 65,
+      "maintenance_impact": "Good traction; moderate suspension load"
+    },
+    {
+      "terrain_type": {
+        "name": "Alluvial Plains",
+        "description": "Flat silt deposits from rivers"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "10-100",
+        "slope_gradient_deg": "<2",
+        "soil_type": "Silt-Clay",
+        "surface_roughness_m": "0.1-0.3",
+        "rock_hardness_mpa": "10-20"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "30-50",
+        "average_temperature_c": "25-45",
+        "rainfall_mm_per_year": "100-250"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 45,
+        "brake_load_factor": 40,
+        "suspension_stress_index": 70,
+        "transmission_strain": 55
+      },
+      "maintenance_priority_score": 60,
+      "maintenance_impact": "Soft underfoot; wheel sink risk"
+    },
+    {
+      "terrain_type": {
+        "name": "Rocky Plateau",
+        "description": "Hard uneven rock surfaces"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "700-1200",
+        "slope_gradient_deg": "5-10",
+        "soil_type": "Gravel/Rock",
+        "surface_roughness_m": "0.5-1.0",
+        "rock_hardness_mpa": "60-100"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "<5",
+        "average_temperature_c": "30-45",
+        "rainfall_mm_per_year": "<150"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 55,
+        "brake_load_factor": 50,
+        "suspension_stress_index": 85,
+        "transmission_strain": 70
+      },
+      "maintenance_priority_score": 78,
+      "maintenance_impact": "High vibration; tire puncture prone"
+    },
+    {
+      "terrain_type": {
+        "name": "Wadi / Dry Riverbeds",
+        "description": "Seasonal channels with sediment and stones"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "300-800",
+        "slope_gradient_deg": "5-30",
+        "soil_type": "Sand-Silt",
+        "surface_roughness_m": "0.2-0.4",
+        "rock_hardness_mpa": "10-30"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "<10",
+        "average_temperature_c": "20-40",
+        "rainfall_mm_per_year": "100-300"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 55,
+        "brake_load_factor": 65,
+        "suspension_stress_index": 80,
+        "transmission_strain": 75
+      },
+      "maintenance_priority_score": 83,
+      "maintenance_impact": "Unstable traction; flash-flood hazards"
+    },
+    {
+      "terrain_type": {
+        "name": "Marshlands",
+        "description": "Wetlands with silt and standing water"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "0-10",
+        "slope_gradient_deg": "<1",
+        "soil_type": "Silt-Clay",
+        "surface_roughness_m": "0.1-0.2",
+        "rock_hardness_mpa": "5-10"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "70-90",
+        "average_temperature_c": "25-40",
+        "rainfall_mm_per_year": "200-400"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 60,
+        "brake_load_factor": 50,
+        "suspension_stress_index": 90,
+        "transmission_strain": 70
+      },
+      "maintenance_priority_score": 85,
+      "maintenance_impact": "Vehicle bog risk; high corrosion potential"
+    },
+    {
+      "terrain_type": {
+        "name": "Semi-Arid Steppe",
+        "description": "Sparse vegetation and compact soil"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "300-800",
+        "slope_gradient_deg": "2-8",
+        "soil_type": "Loam",
+        "surface_roughness_m": "0.2-0.3",
+        "rock_hardness_mpa": "15-25"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "15-25",
+        "average_temperature_c": "15-35",
+        "rainfall_mm_per_year": "150-250"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 40,
+        "brake_load_factor": 35,
+        "suspension_stress_index": 50,
+        "transmission_strain": 45
+      },
+      "maintenance_priority_score": 52,
+      "maintenance_impact": "Good traction; air filter dust accumulation"
+    },
+    {
+      "terrain_type": {
+        "name": "Gravel Plains",
+        "description": "Coarse gravels over compacted base"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "400-700",
+        "slope_gradient_deg": "2-6",
+        "soil_type": "Gravel",
+        "surface_roughness_m": "0.2-0.5",
+        "rock_hardness_mpa": "25-40"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "5-10",
+        "average_temperature_c": "30-45",
+        "rainfall_mm_per_year": "<100"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 45,
+        "brake_load_factor": 40,
+        "suspension_stress_index": 65,
+        "transmission_strain": 55
+      },
+      "maintenance_priority_score": 63,
+      "maintenance_impact": "Moderate suspension fatigue"
+    },
+    {
+      "terrain_type": {
+        "name": "Snow-Covered Highlands",
+        "description": "Seasonal ice and snow cover"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "2000-4000",
+        "slope_gradient_deg": "10-25",
+        "soil_type": "Frozen/Permafrost",
+        "surface_roughness_m": "0.4-0.8",
+        "rock_hardness_mpa": "20-40"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "<10",
+        "average_temperature_c": "-10-5",
+        "rainfall_mm_per_year": "300-500"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 35,
+        "brake_load_factor": 80,
+        "suspension_stress_index": 70,
+        "transmission_strain": 75
+      },
+      "maintenance_priority_score": 81,
+      "maintenance_impact": "Brake lock and fuel gelling risk"
+    },
+    {
+      "terrain_type": {
+        "name": "Coastal Dunes",
+        "description": "Fine sands along low-elevation plains"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "0-50",
+        "slope_gradient_deg": "<5",
+        "soil_type": "Fine Sand",
+        "surface_roughness_m": "0.05-0.1",
+        "rock_hardness_mpa": "5-10"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "5-15",
+        "average_temperature_c": "35-45",
+        "rainfall_mm_per_year": "<150"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 75,
+        "brake_load_factor": 25,
+        "suspension_stress_index": 50,
+        "transmission_strain": 65
+      },
+      "maintenance_priority_score": 70,
+      "maintenance_impact": "Wheel spin and deep-sand immobilization"
+    },
+    {
+      "terrain_type": {
+        "name": "Forest & Scrubland",
+        "description": "Light forest with underbrush"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "1000-2000",
+        "slope_gradient_deg": "10-20",
+        "soil_type": "Loam-Clay",
+        "surface_roughness_m": "0.3-0.5",
+        "rock_hardness_mpa": "20-40"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "40-70",
+        "average_temperature_c": "10-25",
+        "rainfall_mm_per_year": "300-700"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 45,
+        "brake_load_factor": 55,
+        "suspension_stress_index": 60,
+        "transmission_strain": 50
+      },
+      "maintenance_priority_score": 62,
+      "maintenance_impact": "Limited visibility; traction variation"
+    },
+    {
+      "terrain_type": {
+        "name": "Urban / Semi-Urban Terrain",
+        "description": "Asphalt and concrete surfaces"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "500-1000",
+        "slope_gradient_deg": "<5",
+        "soil_type": "Artificial",
+        "surface_roughness_m": "<0.05",
+        "rock_hardness_mpa": "80-100"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "<10",
+        "average_temperature_c": "15-40",
+        "rainfall_mm_per_year": "100-200"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 35,
+        "brake_load_factor": 20,
+        "suspension_stress_index": 25,
+        "transmission_strain": 30
+      },
+      "maintenance_priority_score": 38,
+      "maintenance_impact": "High traction; increased heat absorption"
+    },
+    {
+      "terrain_type": {
+        "name": "Hilly Desert",
+        "description": "Undulating sand ridges"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "400-800",
+        "slope_gradient_deg": "5-15",
+        "soil_type": "Sandy",
+        "surface_roughness_m": "0.1-0.2",
+        "rock_hardness_mpa": "10-20"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "<5",
+        "average_temperature_c": "35-50",
+        "rainfall_mm_per_year": "<100"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 70,
+        "brake_load_factor": 30,
+        "suspension_stress_index": 55,
+        "transmission_strain": 60
+      },
+      "maintenance_priority_score": 68,
+      "maintenance_impact": "Traction loss; overheating in soft sand"
+    },
+    {
+      "terrain_type": {
+        "name": "Mountain Pass Corridors",
+        "description": "Narrow high-altitude routes with steep slopes"
+      },
+      "geospatial_metrics": {
+        "elevation_m": "2000-3500",
+        "slope_gradient_deg": "15-35",
+        "soil_type": "Rocky-Loam",
+        "surface_roughness_m": "0.5-0.9",
+        "rock_hardness_mpa": "40-80"
+      },
+      "environmental_factors": {
+        "vegetation_cover_percent": "10-20",
+        "average_temperature_c": "-5-15",
+        "rainfall_mm_per_year": "300-600"
+      },
+      "component_stress_profile": {
+        "engine_heat_load": 55,
+        "brake_load_factor": 95,
+        "suspension_stress_index": 85,
+        "transmission_strain": 90
+      },
+      "maintenance_priority_score": 95,
+      "maintenance_impact": "Critical stress on engine and braking systems"
+    }
+  ]
+}

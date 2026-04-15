@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet CSS */
+@import 'leaflet/dist/leaflet.css';
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Leaflet Map Container Fix */
+.leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  min-height: 600px;
+  z-index: 0;
+  background: #ddd;
+  position: relative;
+}
+
+/* Ensure map tiles load properly */
+.leaflet-tile-container {
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Fix for leaflet pane */
+.leaflet-pane {
+  z-index: 400;
+}
+
+.leaflet-tile-pane {
+  z-index: 200;
+  opacity: 1 !important;
+}
+
+.leaflet-overlay-pane {
+  z-index: 400;
+}
+
+.leaflet-shadow-pane {
+  z-index: 500;
+}
+
+.leaflet-marker-pane {
+  z-index: 600;
+}
+
+.leaflet-tooltip-pane {
+  z-index: 650;
+}
+
+.leaflet-popup-pane {
+  z-index: 700;
+}
+
+/* Ensure map controls are visible */
+.leaflet-control-zoom {
+  z-index: 1000;
+}
+
+.leaflet-control-attribution {
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Fix for tile loading */
+.leaflet-tile-loaded {
+  opacity: 1 !important;
+}
+
+/* Prevent tile flickering */
+.leaflet-fade-anim .leaflet-tile {
+  will-change: opacity;
+}
+
+.leaflet-fade-anim .leaflet-popup {
+  opacity: 1;
+}
+
+/* Ensure tiles are visible during loading */
+.leaflet-tile {
+  visibility: visible !important;
+}
+
+/* Grayscale marker for reroute mode */
+.leaflet-marker-icon.grayscale {
+  filter: grayscale(100%);
+}
+
+.leaflet-marker-icon.opacity-50 {
+  opacity: 0.5;
+}

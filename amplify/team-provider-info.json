@@ -1,0 +1,15 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-fracadaptmain-dev-240d1-authRole",
+      "UnauthRoleArn": "arn:aws:iam::473316329834:role/amplify-fracadaptmain-dev-240d1-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::473316329834:role/amplify-fracadaptmain-dev-240d1-authRole",
+      "Region": "us-west-2",
+      "DeploymentBucketName": "amplify-fracadaptmain-dev-240d1-deployment",
+      "UnauthRoleName": "amplify-fracadaptmain-dev-240d1-unauthRole",
+      "StackName": "amplify-fracadaptmain-dev-240d1",
+      "StackId": "arn:aws:cloudformation:us-west-2:473316329834:stack/amplify-fracadaptmain-dev-240d1/e6aa60c0-c969-11f0-8386-025f8bbdd993",
+      "AmplifyAppId": "d36h02zlnvrtru"
+    }
+  }
+}

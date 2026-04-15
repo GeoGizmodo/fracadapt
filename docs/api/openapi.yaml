@@ -1,0 +1,376 @@
+openapi: 3.1.0
+info:
+  title: FracAdapt Terrain Intelligence API
+  description: |
+    DoD SBIR Phase I: Generative AI-Powered Fractal Analysis for Terrain Adaptation
+    
+    This API provides:
+    - Real-time terrain elevation data (NASA SRTM 30m)
+    - Fractal box-counting analysis (Mandelbrot 1983)
+    - Route planning with terrain-aware optimization
+    - Satellite imagery search (Planet Labs)
+    - Predictive maintenance for military vehicles
+    
+    **Security**: All endpoints require API key authentication via `X-API-Key` header.
+    
+    **Rate Limits**: 
+    - Standard endpoints: 100 req/15min
+    - Analysis endpoints: 10 req/15min
+    
+    **Data Sources**:
+    - Elevation: OpenTopography (NASA SRTM)
+    - Routing: OpenRouteService / OSRM
+    - Satellite: Planet Labs PlanetScope (3m resolution)
+    - Weather: Open-Meteo
+    
+  version: 1.0.0
+  contact:
+    name: FracAdapt Development Team
+    email: alex.zare@geogizmodoapp.com
+  license:
+    name: U.S. Government Work
+    
+servers:
+  - url: http://localhost:5005/api/v1
+    description: Local development
+  - url: https://fracadapt-v01-production-fa69.up.railway.app/api/v1
+    description: Production server (Railway)
+  - url: https://fracadapt-api.mil/api/v1
+    description: Phase II production (AWS GovCloud)
+
+security:
+  - ApiKeyAuth: []
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication
+      
+  schemas:
+    BoundingBox:
+      type: object
+      required:
+        - south
+        - north
+        - west
+        - east
+      properties:
+        south:
+          type: number
+          format: double
+          minimum: -90
+          maximum: 90
+          example: 34.5
+        north:
+          type: number
+          format: double
+          minimum: -90
+          maximum: 90
+          example: 34.6
+        west:
+          type: number
+          format: double
+          minimum: -180
+          maximum: 180
+          example: 69.1
+        east:
+          type: number
+          format: double
+          minimum: -180
+          maximum: 180
+          example: 69.3
+          
+    Coordinate:
+      type: object
+      required:
+        - lat
+        - lng
+      properties:
+        lat:
+          type: number
+          format: double
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          format: double
+          minimum: -180
+          maximum: 180
+          
+    FractalAnalysis:
+      type: object
+      properties:
+        fractal:
+          type: object
+          properties:
+            dimension:
+              type: number
+              format: double
+              minimum: 2.0
+              maximum: 3.0
+              description: Fractal dimension (2.0 = flat, 3.0 = extremely complex)
+            complexity_score:
+              type: integer
+              minimum: 0
+              maximum: 100
+        slope:
+          type: object
+          properties:
+            max_slope_degrees:
+              type: number
+            avg_slope_degrees:
+              type: number
+            steep_sections_pct:
+              type: number
+        ruggedness:
+          type: object
+          properties:
+            TRI:
+              type: number
+              description: Terrain Ruggedness Index (Riley et al. 1999)
+        traversability:
+          type: object
+          properties:
+            tti_score:
+              type: integer
+              minimum: 0
+              maximum: 100
+            risk_level:
+              type: object
+              properties:
+                level:
+                  type: string
+                  enum: [low, moderate, high]
+                  
+    Error:
+      type: object
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri
+          description: URI reference identifying the problem type
+        title:
+          type: string
+          description: Short human-readable summary
+        status:
+          type: integer
+          description: HTTP status code
+        detail:
+          type: string
+          description: Human-readable explanation
+        instance:
+          type: string
+          description: URI reference identifying the specific occurrence
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      description: Check API health status
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  version:
+                    type: string
+                    example: 1.0.0
+                  timestamp:
+                    type: string
+                    format: date-time
+                    
+  /terrain/elevation:
+    post:
+      summary: Get elevation data
+      description: Fetch NASA SRTM 30m elevation data for a bounding box
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - bbox
+              properties:
+                bbox:
+                  $ref: '#/components/schemas/BoundingBox'
+      responses:
+        '200':
+          description: Elevation data retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                  timestamp:
+                    type: string
+                    format: date-time
+        '400':
+          description: Invalid bounding box
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+          
+  /terrain/fractal-analysis:
+    post:
+      summary: Fractal terrain analysis
+      description: Perform fractal box-counting analysis on terrain elevation data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - bbox
+              properties:
+                bbox:
+                  $ref: '#/components/schemas/BoundingBox'
+      responses:
+        '200':
+          description: Analysis complete
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/FractalAnalysis'
+                  metadata:
+                    type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+          
+  /routing/route:
+    post:
+      summary: Calculate route
+      description: Calculate route between two points with terrain-aware optimization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - start
+                - end
+              properties:
+                start:
+                  $ref: '#/components/schemas/Coordinate'
+                end:
+                  $ref: '#/components/schemas/Coordinate'
+                profile:
+                  type: string
+                  enum: [driving-car, driving-hgv, foot-walking]
+                  default: driving-car
+                alternatives:
+                  type: integer
+                  minimum: 0
+                  maximum: 3
+                  default: 2
+      responses:
+        '200':
+          description: Routes calculated
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+          
+  /terrain/satellite:
+    post:
+      summary: Search satellite imagery
+      description: Search for Planet Labs satellite imagery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - bbox
+              properties:
+                bbox:
+                  $ref: '#/components/schemas/BoundingBox'
+                options:
+                  type: object
+                  properties:
+                    maxCloudCover:
+                      type: number
+                      minimum: 0
+                      maximum: 1
+                      default: 0.1
+                    dateFrom:
+                      type: string
+                      format: date
+                    dateTo:
+                      type: string
+                      format: date
+      responses:
+        '200':
+          description: Imagery search results
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  responses:
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            type: https://fracadapt.mil/errors/authentication
+            title: Authentication Required
+            status: 401
+            detail: API key required. Include X-API-Key header.
+            
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+            
+    RateLimitExceeded:
+      description: Too many requests
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            type: https://fracadapt.mil/errors/rate-limit
+            title: Rate Limit Exceeded
+            status: 429
+            detail: Too many requests. Please wait before retrying.
+

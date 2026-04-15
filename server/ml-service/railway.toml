@@ -1,0 +1,22 @@
+# Railway Configuration for FracAdapt ML Service
+
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "python app.py"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+# Health check configuration
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+
+# Watch patterns - only rebuild when ML service code changes
+watchPatterns = [
+  "server/ml-service/**"
+]
+
+# Environment
+[env]
+FLASK_ENV = "production"
